@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - Simple Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Header / Navbar -->
+    <header class="navbar">
+        <div class="logo">Amazon.in</div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button>Search</button>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#products">Products</a>
+            <!-- Active Cart Button in Navbar -->
+            <a href="#" class="cart-btn" onclick="toggleCart()">
+                &#128722; Cart (<span id="cart-count">0</span>)
+            </a>
+            <a href="#">Login</a>
+        </nav>
+    </header>
+
+    <!-- Cart Box (Hidden by default, opens when Cart is clicked) -->
+    <div id="cart-box" class="cart-box">
+        <h3>Your Cart</h3>
+        <ul id="cart-items">
+            <li>Cart is empty</li>
+        </ul>
+        <p class="cart-total">Total: &#8377;<span id="cart-total">0</span></p>
+        <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+        <button class="close-btn" onclick="toggleCart()">Close</button>
+    </div>
+
+    <!-- 2. Main Banner -->
+    <section class="banner">
+        <h1>Welcome to Amazon Shopping</h1>
+        <p>Best deals on Electronics, Fashion, and Daily Needs.</p>
+    </section>
+
+    <!-- 3. Product Grid Section -->
+    <section class="products" id="products">
+        <h2>Featured Products</h2>
+
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Wireless Headphones">
+                <h3>Wireless Headphones</h3>
+                <p class="price">&#8377;1,499</p>
+                <button onclick="addToCart('Wireless Headphones', 1499)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Smart Watch">
+                <h3>Smart Watch</h3>
+                <p class="price">&#8377;2,199</p>
+                <button onclick="addToCart('Smart Watch', 2199)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400" alt="Laptop Backpack">
+                <h3>Laptop Backpack</h3>
+                <p class="price">&#8377;1,199</p>
+                <button onclick="addToCart('Laptop Backpack', 1199)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Running Shoes">
+                <h3>Running Shoes</h3>
+                <p class="price">&#8377;1,299</p>
+                <button onclick="addToCart('Running Shoes', 1299)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Amazon Clone | Created using HTML, CSS &amp; JS</p>
+    </footer>
+
+    <!-- Simple JavaScript for Cart -->
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            total = total + price;
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById("cart-count").innerText = cart.length;
+            document.getElementById("cart-total").innerText = total;
+
+            let list = document.getElementById("cart-items");
+            list.innerHTML = "";
+
+            if (cart.length === 0) {
+                list.innerHTML = "<li>Cart is empty</li>";
+                return;
+            }
+
+            for (let i = 0; i < cart.length; i++) {
+                list.innerHTML += "<li>" + cart[i].name + " - ₹" + cart[i].price + "</li>";
+            }
+        }
+
+        function toggleCart() {
+            let box = document.getElementById("cart-box");
+            if (box.style.display === "block") {
+                box.style.display = "none";
+            } else {
+                box.style.display = "block";
+            }
+        }
+
+        function clearCart() {
+            cart = [];
+            total = 0;
+            updateCartUI();
+        }
+    </script>
+
+</body>
+</html>
