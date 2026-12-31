@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy.in - Online Shopping Site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- empty form linked to cart checkboxes so Clear Cart resets all items -->
+  <form id="cart-form"></form>
+
+  <!-- cart & popup toggles -->
+  <input type="checkbox" id="cart-toggle" class="ctrl">
+  <input type="checkbox" id="signin-toggle" class="ctrl">
+
+  <!-- hero banner slide toggles -->
+  <input type="radio" name="hero" id="slide-1" class="ctrl" checked>
+  <input type="radio" name="hero" id="slide-2" class="ctrl">
+
+  <!-- category filter toggles -->
+  <input type="radio" name="cat" id="cat-all" class="ctrl" checked>
+  <input type="radio" name="cat" id="cat-elec" class="ctrl">
+  <input type="radio" name="cat" id="cat-fash" class="ctrl">
+  <input type="radio" name="cat" id="cat-home" class="ctrl">
+
+  <!-- product selection checkboxes (pure CSS cart state) -->
+  <input type="checkbox" id="p1" class="ctrl cart-check" form="cart-form">
+  <input type="checkbox" id="p2" class="ctrl cart-check" form="cart-form">
+  <input type="checkbox" id="p3" class="ctrl cart-check" form="cart-form">
+  <input type="checkbox" id="p4" class="ctrl cart-check" form="cart-form">
+  <input type="checkbox" id="p5" class="ctrl cart-check" form="cart-form">
+  <input type="checkbox" id="p6" class="ctrl cart-check" form="cart-form">
+  <input type="checkbox" id="p7" class="ctrl cart-check" form="cart-form">
+  <input type="checkbox" id="p8" class="ctrl cart-check" form="cart-form">
+
+  <!-- top navbar -->
+  <header class="navbar" id="top">
+    <a href="#top" class="logo">
+      shopeasy<small>.in</small>
+      <span class="logo-line"></span>
+    </a>
+
+    <div class="nav-location">
+      <span class="nav-small">Deliver to</span>
+      <span class="nav-bold">India</span>
+    </div>
+
+    <form class="search-bar" action="#products">
+      <select aria-label="Category">
+        <option value="all">All</option>
+        <option value="elec">Electronics</option>
+        <option value="fash">Fashion</option>
+        <option value="home">Home &amp; Study</option>
+      </select>
+      <input type="text" placeholder="Search ShopEasy.in" aria-label="Search products">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+        </svg>
+      </button>
+    </form>
+
+    <label for="signin-toggle" class="nav-item">
+      <span class="nav-small">Hello, Sign in</span>
+      <span class="nav-bold">Account &amp; Lists</span>
+    </label>
+
+    <a href="#products" class="nav-item hide-sm">
+      <span class="nav-small">Returns</span>
+      <span class="nav-bold">&amp; Orders</span>
+    </a>
+
+    <label for="cart-toggle" class="nav-cart">
+      <span class="cart-icon">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+          <path d="M2 3h3l2.4 12h11.2l2-8H6"/>
+        </svg>
+        <span class="cart-badge"></span>
+      </span>
+      <span class="nav-bold">Cart</span>
+    </label>
+  </header>
+
+  <!-- sub navbar (category filters) -->
+  <nav class="sub-nav">
+    <label for="cat-all" class="sub-link">&#9776; All</label>
+    <label for="cat-elec" class="sub-link">Electronics</label>
+    <label for="cat-fash" class="sub-link">Fashion</label>
+    <label for="cat-home" class="sub-link">Home &amp; Study</label>
+    <a href="#products" class="sub-link">Today's Deals</a>
+    <a href="#footer" class="sub-link">Customer Service</a>
+  </nav>
+
+  <!-- hero banner -->
+  <section class="banner">
+    <div class="slide s1">
+      <div class="slide-text">
+        <span class="sale-pill">SEASON SALE</span>
+        <h1>Biggest Deals on Tech &amp; Essentials</h1>
+        <p>Up to 60% off on audio, wearables, fashion and study items</p>
+        <a href="#products" class="banner-btn">Shop Now</a>
+      </div>
+      <label for="slide-2" class="arrow left" title="Previous">&#10094;</label>
+      <label for="slide-2" class="arrow right" title="Next">&#10095;</label>
+    </div>
+
+    <div class="slide s2">
+      <div class="slide-text">
+        <span class="sale-pill">STUDENT PICKS</span>
+        <h1>Hostel &amp; Study Room Setup</h1>
+        <p>Laptop backpacks, LED desk lamps and everyday cotton wear</p>
+        <a href="#products" class="banner-btn">View Collection</a>
+      </div>
+      <label for="slide-1" class="arrow left" title="Previous">&#10094;</label>
+      <label for="slide-1" class="arrow right" title="Next">&#10095;</label>
+    </div>
+  </section>
+
+  <!-- category row -->
+  <section class="cat-row">
+    <div class="cat-box">
+      <h3>All Deals</h3>
+      <div class="cat-pic">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1080&auto=format&fit=crop" alt="All Deals">
+      </div>
+      <label for="cat-all" class="box-link">See all items</label>
+    </div>
+
+    <div class="cat-box">
+      <h3>Electronics</h3>
+      <div class="cat-pic">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=600&q=80" alt="Electronics">
+      </div>
+      <label for="cat-elec" class="box-link">Shop electronics</label>
+    </div>
+
+    <div class="cat-box">
+      <h3>Fashion Picks</h3>
+      <div class="cat-pic">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b" alt="Fashion Picks">
+      </div>
+      <label for="cat-fash" class="box-link">Shop fashion</label>
+    </div>
+
+    <div class="cat-box">
+      <h3>Home &amp; Study</h3>
+      <div class="cat-pic">
+        <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=500&h=500&fit=crop" alt="Home and Study">
+      </div>
+      <label for="cat-home" class="box-link">Shop essentials</label>
+    </div>
+  </section>
+
+  <!-- products grid -->
+  <main class="main-wrap" id="products">
+    <div class="section-head">
+      <h2>Top Deals &amp; Best Sellers</h2>
+      <label for="cart-toggle" class="view-cart-link">Open Cart (<span class="cart-num"></span>)</label>
+    </div>
+
+    <div class="products-grid">
+      <article class="product-card elec">
+        <span class="badge">57% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400" alt="Wireless Earbuds">
+        </div>
+        <h3>Wireless Earbuds (TWS)</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(3,412)</span></p>
+        <p class="price">&#8377;1,299 <span class="mrp">&#8377;2,999</span></p>
+        <label for="p1" class="add-btn btn-p1">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+
+      <article class="product-card elec">
+        <span class="badge">50% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300" alt="Smart Fitness Watch">
+        </div>
+        <h3>Smart Fitness Watch</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(2,180)</span></p>
+        <p class="price">&#8377;1,999 <span class="mrp">&#8377;3,999</span></p>
+        <label for="p2" class="add-btn btn-p2">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+
+      <article class="product-card elec">
+        <span class="badge">40% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=640&q=80" alt="Mechanical Keyboard">
+        </div>
+        <h3>Mechanical Keyboard</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(1,420)</span></p>
+        <p class="price">&#8377;2,200 <span class="mrp">&#8377;3,699</span></p>
+        <label for="p3" class="add-btn btn-p3">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+
+      <article class="product-card elec">
+        <span class="badge">40% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=200&h=200&fit=crop" alt="Bluetooth Speaker">
+        </div>
+        <h3>Bluetooth Speaker</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(1,890)</span></p>
+        <p class="price">&#8377;1,500 <span class="mrp">&#8377;2,499</span></p>
+        <label for="p4" class="add-btn btn-p4">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+
+      <article class="product-card fash">
+        <span class="badge">50% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400" alt="Regular Cotton T-Shirt">
+        </div>
+        <h3>Regular Cotton T-Shirt</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(4,620)</span></p>
+        <p class="price">&#8377;499 <span class="mrp">&#8377;999</span></p>
+        <label for="p5" class="add-btn btn-p5">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+
+      <article class="product-card fash">
+        <span class="badge">50% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Running Sports Shoes">
+        </div>
+        <h3>Running Sports Shoes</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(3,110)</span></p>
+        <p class="price">&#8377;1,300 <span class="mrp">&#8377;2,599</span></p>
+        <label for="p6" class="add-btn btn-p6">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+
+      <article class="product-card home">
+        <span class="badge">60% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=80" alt="Laptop Backpack">
+        </div>
+        <h3>Laptop Backpack 15.6&quot;</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>(5,210)</span></p>
+        <p class="price">&#8377;800 <span class="mrp">&#8377;1,999</span></p>
+        <label for="p7" class="add-btn btn-p7">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+
+      <article class="product-card home">
+        <span class="badge">50% OFF</span>
+        <div class="prod-pic">
+          <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300" alt="LED Study Desk Lamp">
+        </div>
+        <h3>LED Study Desk Lamp</h3>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9734; <span>(1,150)</span></p>
+        <p class="price">&#8377;650 <span class="mrp">&#8377;1,299</span></p>
+        <label for="p8" class="add-btn btn-p8">
+          <span class="add-text">Add to Cart</span>
+          <span class="added-text">Added &#10003; (Remove)</span>
+        </label>
+      </article>
+    </div>
+
+    <div class="promo-strip">
+      <div>
+        <h3>Free delivery on orders above &#8377;499</h3>
+        <p>Fast shipping and easy returns across India.</p>
+      </div>
+      <label for="signin-toggle" class="promo-btn">Join Now</label>
+    </div>
+  </main>
+
+  <!-- slide-out cart drawer -->
+  <label for="cart-toggle" class="overlay cart-bg" aria-label="Close cart"></label>
+  <aside class="cart-drawer">
+    <div class="drawer-head">
+      <h3>Shopping Cart (<span class="cart-num"></span>)</h3>
+      <label for="cart-toggle" class="x-btn">&times;</label>
+    </div>
+
+    <div class="cart-list">
+      <p class="empty-msg">Your cart is empty. Click &quot;Add to Cart&quot; on any product.</p>
+
+      <div class="cart-item row-p1">
+        <div>
+          <p class="item-name">Wireless Earbuds (TWS)</p>
+          <p class="item-price">&#8377;1,299</p>
+        </div>
+        <label for="p1" class="remove-btn">Remove</label>
+      </div>
+
+      <div class="cart-item row-p2">
+        <div>
+          <p class="item-name">Smart Fitness Watch</p>
+          <p class="item-price">&#8377;1,999</p>
+        </div>
+        <label for="p2" class="remove-btn">Remove</label>
+      </div>
+
+      <div class="cart-item row-p3">
+        <div>
+          <p class="item-name">Mechanical Keyboard</p>
+          <p class="item-price">&#8377;2,200</p>
+        </div>
+        <label for="p3" class="remove-btn">Remove</label>
+      </div>
+
+      <div class="cart-item row-p4">
+        <div>
+          <p class="item-name">Bluetooth Speaker</p>
+          <p class="item-price">&#8377;1,500</p>
+        </div>
+        <label for="p4" class="remove-btn">Remove</label>
+      </div>
+
+      <div class="cart-item row-p5">
+        <div>
+          <p class="item-name">Regular Cotton T-Shirt</p>
+          <p class="item-price">&#8377;499</p>
+        </div>
+        <label for="p5" class="remove-btn">Remove</label>
+      </div>
+
+      <div class="cart-item row-p6">
+        <div>
+          <p class="item-name">Running Sports Shoes</p>
+          <p class="item-price">&#8377;1,300</p>
+        </div>
+        <label for="p6" class="remove-btn">Remove</label>
+      </div>
+
+      <div class="cart-item row-p7">
+        <div>
+          <p class="item-name">Laptop Backpack 15.6&quot;</p>
+          <p class="item-price">&#8377;800</p>
+        </div>
+        <label for="p7" class="remove-btn">Remove</label>
+      </div>
+
+      <div class="cart-item row-p8">
+        <div>
+          <p class="item-name">LED Study Desk Lamp</p>
+          <p class="item-price">&#8377;650</p>
+        </div>
+        <label for="p8" class="remove-btn">Remove</label>
+      </div>
+    </div>
+
+    <div class="cart-foot">
+      <div class="total-row">
+        <span>Subtotal:</span>
+        <strong>&#8377;<span class="cart-sum"></span></strong>
+      </div>
+      <label for="signin-toggle" class="checkout-btn">Proceed to Buy</label>
+      <button type="reset" form="cart-form" class="clear-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- sign-in modal -->
+  <label for="signin-toggle" class="overlay login-bg" aria-label="Close sign in"></label>
+  <div class="login-box">
+    <div class="drawer-head">
+      <h3>Sign In</h3>
+      <label for="signin-toggle" class="x-btn">&times;</label>
+    </div>
+    <form class="login-form" action="#top">
+      <label for="email">Email or mobile number</label>
+      <input type="text" id="email" placeholder="Enter email or phone" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required>
+
+      <button type="submit" class="submit-btn">Sign In</button>
+    </form>
+  </div>
+
+  <!-- footer -->
+  <footer id="footer">
+    <a href="#top" class="back-top">Back to top</a>
+    <div class="foot-grid">
+      <div>
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a href="#top">About ShopEasy</a></li>
+          <li><a href="#products">Today's Deals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><label for="cat-elec" class="foot-link">Electronics</label></li>
+          <li><label for="cat-fash" class="foot-link">Fashion</label></li>
+          <li><label for="cat-home" class="foot-link">Home &amp; Study</label></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Your Account</h4>
+        <ul>
+          <li><label for="signin-toggle" class="foot-link">Sign In</label></li>
+          <li><label for="cart-toggle" class="foot-link">View Cart</label></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project Info</h4>
+        <ul>
+          <li>B.Tech CSE-9 (25VA151)</li>
+          <li>Pure HTML5 &amp; CSS3</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 ShopEasy.in | Made by Najeem Ali (2026B01010785)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
